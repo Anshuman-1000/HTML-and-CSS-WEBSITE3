@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BazaarKart.in — Online Shopping for Students &amp; Everyday Essentials</title>
+  <style>
+    /* =========================================================
+       1. CSS VARIABLES & RESET (Easy to customize store colors)
+       ========================================================= */
+    :root {
+      --navy-dark: #131921;
+      --navy-mid: #232f3e;
+      --accent-orange: #ff9900;
+      --accent-amber: #f3a847;
+      --btn-yellow: #ffd814;
+      --btn-yellow-hover: #f7ca00;
+      --btn-orange: #ffa41c;
+      --btn-orange-hover: #fa8900;
+      --bg-page: #eaeded;
+      --bg-card: #ffffff;
+      --text-main: #0f1111;
+      --text-muted: #565959;
+      --link-teal: #007185;
+      --deal-red: #cc0c39;
+      --success-green: #067d62;
+      --border-light: #d5d9d9;
+      --radius: 8px;
+      --shadow-sm: 0 2px 5px rgba(15, 17, 17, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 17, 17, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--link-teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #c7511f;
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* =========================================================
+       2. PURE CSS MULTI-PAGE ROUTING (:target pseudo-class)
+       Shows #home by default; when another .page is targeted
+       in the URL (#cart, #login, #product-1), #home hides.
+       ========================================================= */
+    .page {
+      display: none;
+    }
+
+    .page:target {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    #home {
+      display: block;
+    }
+
+    .page:target ~ #home {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       3. HEADER & NAVIGATION BAR
+       ========================================================= */
+    .site-header {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Store Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo:hover {
+      border-color: #ffffff;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-name span {
+      color: var(--accent-orange);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      color: #cccccc;
+      letter-spacing: 0.3px;
+    }
+
+    /* Delivery Location */
+    .deliver-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: #cccccc;
+      flex-shrink: 0;
+    }
+
+    .deliver-box strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.85rem;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      height: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .search-bar:focus-within {
+      box-shadow: 0 0 0 3px var(--accent-orange);
+    }
+
+    .search-select {
+      background: #f3f3f3;
+      border: none;
+      border-right: 1px solid #cdcdcd;
+      padding: 0 10px;
+      font-size: 0.8rem;
+      color: #333333;
+      cursor: pointer;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      padding: 0 12px;
+      font-size: 0.92rem;
+      outline: none;
+      color: var(--text-main);
+    }
+
+    .search-btn {
+      background: var(--accent-amber);
+      border: none;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .search-btn:hover {
+      background: var(--accent-orange);
+      text-decoration: none;
+      color: var(--navy-dark);
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-action {
+      color: #ffffff;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-action:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-action strong {
+      font-size: 0.88rem;
+    }
+
+    .cart-link {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .cart-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -7px;
+      right: -6px;
+      background: var(--accent-orange);
+      color: var(--navy-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sub-Navigation Bar */
+    .sub-nav {
+      background-color: var(--navy-mid);
+      color: #ffffff;
+      font-size: 0.86rem;
+    }
+
+    .sub-nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .sub-nav a {
+      color: #ffffff;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .sub-nav a:hover {
+      border-color: #ffffff;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .sub-nav-highlight {
+      margin-left: auto;
+      color: var(--accent-amber) !important;
+      font-weight: 700 !important;
+    }
+
+    /* Pure CSS Mobile Menu Toggle */
+    #menu-toggle {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      color: #ffffff;
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       4. SHARED LAYOUT & BUTTONS
+       ========================================================= */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-yellow {
+      background-color: var(--btn-yellow);
+      border-color: #fcd200;
+      color: var(--text-main);
+    }
+
+    .btn-yellow:hover {
+      background-color: var(--btn-yellow-hover);
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .btn-orange {
+      background-color: var(--btn-orange);
+      border-color: #ff8f00;
+      color: var(--text-main);
+    }
+
+    .btn-orange:hover {
+      background-color: var(--btn-orange-hover);
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border-color: var(--border-light);
+      color: var(--text-main);
+      border-radius: 8px;
+    }
+
+    .btn-outline:hover {
+      background-color: #f7fafa;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+    }
+
+    /* Star Ratings & Rupee Pricing */
+    .stars {
+      color: #ffa41c;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .rating-count {
+      font-size: 0.8rem;
+      color: var(--link-teal);
+      margin-left: 4px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0;
+    }
+
+    .price-main {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .price-main .rupee {
+      font-size: 0.85rem;
+      vertical-align: top;
+      margin-right: 1px;
+    }
+
+    .price-mrp {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-off {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--deal-red);
+    }
+
+    .deal-badge {
+      display: inline-block;
+      background-color: var(--deal-red);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .prime-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #007185;
+      margin-top: 4px;
+    }
+
+    .prime-tag span {
+      background: #232f3e;
+      color: #ff9900;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.68rem;
+    }
+
+    /* =========================================================
+       5. HOME PAGE (#home)
+       ========================================================= */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(120deg, #131921 0%, #232f3e 55%, #37475a 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 38px 20px 85px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 153, 0, 0.2);
+      border: 1px solid var(--accent-orange);
+      color: var(--accent-amber);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.3rem;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: #d5dbdb;
+      margin-bottom: 20px;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-height: 270px;
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+    }
+
+    /* 4-Card Quick Category Highlights overlapping Hero */
+    .highlight-strip {
+      margin-top: -54px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 26px;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .highlight-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card a {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Pure CSS Category Filter Tabs */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cat-radio {
+      display: none;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cat-tab-label {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab-label:hover {
+      border-color: var(--navy-mid);
+    }
+
+    #cat-all:checked ~ .cat-tabs label[for="cat-all"],
+    #cat-elec:checked ~ .cat-tabs label[for="cat-elec"],
+    #cat-study:checked ~ .cat-tabs label[for="cat-study"],
+    #cat-fashion:checked ~ .cat-tabs label[for="cat-fashion"] {
+      background: var(--navy-mid);
+      color: #ffffff;
+      border-color: var(--navy-mid);
+    }
+
+    /* CSS Filtering Rules */
+    #cat-elec:checked ~ .product-grid .product-card:not([data-cat="elec"]),
+    #cat-study:checked ~ .product-grid .product-card:not([data-cat="study"]),
+    #cat-fashion:checked ~ .product-grid .product-card:not([data-cat="fashion"]) {
+      display: none;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e7e9ec;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-thumb {
+      display: block;
+      background: #f7f8f8;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: block;
+      line-height: 1.35;
+    }
+
+    .product-title:hover {
+      color: #c7511f;
+      text-decoration: none;
+    }
+
+    .product-delivery {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 4px 0 12px;
+    }
+
+    .product-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .product-actions .btn {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Student Offer Banner */
+    .promo-banner {
+      background: linear-gradient(90deg, #fff3e0, #ffe0b2);
+      border: 1px solid #ffcc80;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .promo-banner h3 {
+      font-size: 1.12rem;
+      color: #7c3a00;
+      margin-bottom: 2px;
+    }
+
+    .promo-banner p {
+      font-size: 0.88rem;
+      color: #5d4037;
+    }
+
+    /* =========================================================
+       6. PRODUCT DETAIL PAGES (#product-1 to #product-8)
+       ========================================================= */
+    .page-wrap {
+      padding: 20px 0 40px;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .product-detail-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Pure CSS Image Gallery Switcher (for flagship product) */
+    .gal-radio {
+      display: none;
+    }
+
+    .gallery-main {
+      background: #f7f8f8;
+      border-radius: 8px;
+      border: 1px solid #e7e9ec;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 12px;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gal-slide {
+      display: none;
+    }
+
+    #p1-img1:checked ~ .gallery-main .slide-1,
+    #p1-img2:checked ~ .gallery-main .slide-2,
+    #p1-img3:checked ~ .gallery-main .slide-3 {
+      display: block;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .thumb-label {
+      width: 66px;
+      height: 66px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--border-light);
+      cursor: pointer;
+    }
+
+    .thumb-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #p1-img1:checked ~ .gallery-thumbs label[for="p1-img1"],
+    #p1-img2:checked ~ .gallery-thumbs label[for="p1-img2"],
+    #p1-img3:checked ~ .gallery-thumbs label[for="p1-img3"] {
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.25);
+    }
+
+    /* Product Center Info */
+    .detail-info h1 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .detail-brand {
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .detail-divider {
+      border: none;
+      border-top: 1px solid #e7e7e7;
+      margin: 14px 0;
+    }
+
+    .offer-box {
+      background: #f7fafa;
+      border: 1px solid #d5d9d9;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+    }
+
+    .offer-box strong {
+      color: var(--deal-red);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Variant selector pills */
+    .variant-group {
+      margin: 12px 0;
+    }
+
+    .variant-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .variant-radio {
+      display: none;
+    }
+
+    .variant-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .variant-pill {
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .variant-radio:checked + .variant-pill {
+      border-color: var(--accent-orange);
+      background: #fef8f2;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--accent-orange);
+    }
+
+    .feature-perks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .perk-item {
+      background: #f8f9fa;
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--link-teal);
+      font-weight: 600;
+    }
+
+    .spec-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #2c2f2f;
+    }
+
+    .spec-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Right Buy Box */
+    .buy-box {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .stock-status {
+      color: var(--success-green);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .delivery-note {
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+      font-size: 0.86rem;
+    }
+
+    .qty-select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #f0f2f2;
+      font-size: 0.86rem;
+    }
+
+    .buy-box .btn {
+      margin-bottom: 10px;
+    }
+
+    .seller-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* Reviews Box */
+    .reviews-section {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .review-card {
+      border: 1px solid #e7e9ec;
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .verified-badge {
+      font-size: 0.74rem;
+      color: #c45500;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* =========================================================
+       7. SHOPPING CART PAGE (#cart)
+       ========================================================= */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cart-panel,
+    .summary-panel {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #e7e7e7;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cart-header h1 {
+      font-size: 1.55rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e7e7e7;
+    }
+
+    .cart-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .cart-item-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #f7f8f8;
+    }
+
+    .cart-item-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .cart-item-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .cart-item-price {
+      text-align: right;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .cart-subtotal-footer {
+      text-align: right;
+      padding-top: 14px;
+      border-top: 1px solid #e7e7e7;
+      font-size: 1.15rem;
+    }
+
+    .free-shipping-box {
+      background: #f0faf6;
+      border: 1px solid #b8e3d2;
+      color: var(--success-green);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.18rem;
+      font-weight: 800;
+      border-top: 1px solid #e7e7e7;
+      padding-top: 10px;
+      margin: 10px 0 16px;
+    }
+
+    .promo-input-group {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .promo-input-group input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+
+    /* =========================================================
+       8. CHECKOUT PAGE (#checkout)
+       ========================================================= */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .checkout-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .checkout-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #a6a6a6;
+      border-radius: 5px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #e77600;
+      box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.25);
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .pay-option:hover {
+      background: #fcf5ee;
+      border-color: var(--accent-orange);
+    }
+
+    /* =========================================================
+       9. LOGIN & SIGN UP PAGE (#login)
+       ========================================================= */
+    .auth-wrapper {
+      max-width: 410px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .auth-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--navy-dark);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .auth-logo span {
+      color: var(--accent-orange);
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-radio {
+      display: none;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #f0f2f2;
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .auth-tab-btn {
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    #tab-signin:checked ~ .auth-tabs label[for="tab-signin"],
+    #tab-signup:checked ~ .auth-tabs label[for="tab-signup"] {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .auth-form-panel {
+      display: none;
+    }
+
+    #tab-signin:checked ~ .panel-signin,
+    #tab-signup:checked ~ .panel-signup {
+      display: block;
+    }
+
+    .auth-card h1 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .auth-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    /* =========================================================
+       10. FOOTER
+       ========================================================= */
+    .site-footer {
+      background-color: var(--navy-mid);
+      color: #dddddd;
+      margin-top: auto;
+    }
+
+    .back-to-home {
+      display: block;
+      background: #37475a;
+      color: #ffffff;
+      text-align: center;
+      padding: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .back-to-home:hover {
+      background: #485769;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-cols {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 34px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .footer-cols h4 {
+      color: #ffffff;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-cols ul {
+      list-style: none;
+    }
+
+    .footer-cols li {
+      margin-bottom: 7px;
+      font-size: 0.84rem;
+    }
+
+    .footer-cols a {
+      color: #cccccc;
+    }
+
+    .footer-cols a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      background-color: var(--navy-dark);
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.8rem;
+      color: #aaaaaa;
+      border-top: 1px solid #2f3b4b;
+    }
+
+    /* =========================================================
+       11. RESPONSIVE DESIGN (TABLET & MOBILE)
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .highlight-grid,
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-detail-card {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .buy-box {
+        grid-column: 1 / -1;
+      }
+
+      .cart-layout,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .deliver-box {
+        display: none;
+      }
+
+      .search-bar {
+        order: 3;
+        flex-basis: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        margin-left: auto;
+      }
+
+      .sub-nav {
+        display: none;
+      }
+
+      #menu-toggle:checked ~ .sub-nav {
+        display: block;
+      }
+
+      .sub-nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 16px 12px;
+      }
+
+      .sub-nav-highlight {
+        margin-left: 0;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 26px 16px 68px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.75rem;
+      }
+
+      .highlight-grid,
+      .product-grid,
+      .product-detail-card,
+      .review-grid,
+      .footer-cols,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-item {
+        grid-template-columns: 88px 1fr;
+      }
+
+      .cart-item-img {
+        width: 88px;
+        height: 88px;
+      }
+
+      .cart-item-price {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       GLOBAL HEADER (Consistent across every page)
+       ========================================================= -->
+  <header class="site-header">
+    <!-- Hidden checkbox controls mobile navigation drawer with zero JS -->
+    <input type="checkbox" id="menu-toggle">
+
+    <div class="header-main">
+      <a href="#home" class="brand-logo" aria-label="BazaarKart Home">
+        <!-- Custom SVG Store Logo -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#FF9900"/>
+          <path d="M9 11H12.2L14.5 22H25.5L27.5 14H14" stroke="#131921" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="15.5" cy="26.5" r="2" fill="#131921"/>
+          <circle cx="24.5" cy="26.5" r="2" fill="#131921"/>
+          <path d="M16 17.5C17.8 19.3 21.8 19.3 23.6 17.5" stroke="#131921" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Bazaar<span>Kart</span></span>
+          <span class="brand-tag">.in Student Store</span>
+        </div>
+      </a>
+
+      <div class="deliver-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div>
+          Deliver to Campus
+          <strong>Bengaluru 560001</strong>
+        </div>
+      </div>
+
+      <form class="search-bar" action="#home" method="get">
+        <select class="search-select" aria-label="Search category">
+          <option>All</option>
+          <option>Electronics</option>
+          <option>Study &amp; Desk</option>
+          <option>Fashion</option>
+        </select>
+        <input class="search-input" type="search" placeholder="Search BazaarKart.in for headphones, bags, lamps...">
+        <a href="#home" class="search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </a>
+      </form>
+
+      <label for="menu-toggle" class="mobile-menu-btn">
+        &#9776; Menu
+      </label>
+
+      <div class="header-actions">
+        <a href="#login" class="nav-action">
+          Hello, Sign in
+          <strong>Account &amp; Lists</strong>
+        </a>
+        <a href="#checkout" class="nav-action">
+          Returns
+          <strong>&amp; Orders</strong>
+        </a>
+        <a href="#cart" class="nav-action cart-link">
+          <span class="cart-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="cart-badge">3</span>
+          </span>
+          <strong>Cart</strong>
+        </a>
+      </div>
+    </div>
+
+    <nav class="sub-nav" aria-label="Main navigation">
+      <div class="sub-nav-inner">
+        <a href="#home">Home</a>
+        <a href="#product-1">Wireless Headphones</a>
+        <a href="#product-2">Mechanical Keyboards</a>
+        <a href="#product-3">Campus Bags</a>
+        <a href="#product-5">Smartwatches</a>
+        <a href="#product-6">Study Lamps</a>
+        <a href="#cart">My Cart (3)</a>
+        <a href="#login">Sign In</a>
+        <a href="#home" class="sub-nav-highlight">Student Deals: Up to 55% Off</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         PRODUCT DETAIL PAGES (#product-1 through #product-8)
+         Placed before #home so CSS :target ~ #home works cleanly
+         ========================================================= -->
+
+    <!-- PRODUCT 1: Wireless Noise-Cancelling Headphones (with CSS Gallery & Color Switcher) -->
+    <section id="product-1" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Electronics</a> &rsaquo; <span>SonicWave ANC Wireless Headphones</span>
+        </div>
+
+        <div class="product-detail-card">
+          <div>
+            <!-- Pure CSS 3-image gallery radio inputs -->
+            <input type="radio" name="p1-gal" id="p1-img1" class="gal-radio" checked>
+            <input type="radio" name="p1-gal" id="p1-img2" class="gal-radio">
+            <input type="radio" name="p1-gal" id="p1-img3" class="gal-radio">
+
+            <div class="gallery-main">
+              <img class="gal-slide slide-1" src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="SonicWave ANC Wireless Headphones front angle">
+              <img class="gal-slide slide-2" src="https://images.pexels.com/photos/3394648/pexels-photo-3394648.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="SonicWave ANC Wireless Headphones side profile">
+              <img class="gal-slide slide-3" src="https://images.pexels.com/photos/3394653/pexels-photo-3394653.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="SonicWave ANC Wireless Headphones studio view">
+            </div>
+
+            <div class="gallery-thumbs">
+              <label for="p1-img1" class="thumb-label">
+                <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="View 1">
+              </label>
+              <label for="p1-img2" class="thumb-label">
+                <img src="https://images.pexels.com/photos/3394648/pexels-photo-3394648.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="View 2">
+              </label>
+              <label for="p1-img3" class="thumb-label">
+                <img src="https://images.pexels.com/photos/3394653/pexels-photo-3394653.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="View 3">
+              </label>
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the SonicWave Store</a>
+            <h1>SonicWave Pro ANC Wireless Over-Ear Headphones (40H Battery, Bluetooth 5.3, Pearl White)</h1>
+            <div>
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="rating-count">4.6 out of 5 &middot; 2,418 ratings</span>
+            </div>
+
+            <hr class="detail-divider">
+
+            <span class="deal-badge">Limited Time Deal</span>
+            <div class="price-row">
+              <span class="price-off">-50%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>2,499</span>
+              <span class="price-mrp">M.R.P.: &#8377;4,999</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Inclusive of all taxes &middot; No Cost EMI starts at &#8377;417/month</p>
+
+            <div class="offer-box">
+              <strong>Available Student &amp; Bank Offers</strong>
+              Extra 10% instant discount up to &#8377;250 on UPI &amp; RuPay Debit Cards. Get GST invoice for college laptop &amp; audio accessories.
+            </div>
+
+            <div class="variant-group">
+              <span class="variant-label">Colour: <strong>Pearl White / Midnight / Slate</strong></span>
+              <div class="variant-options">
+                <input type="radio" name="p1-color" id="p1-c1" class="variant-radio" checked>
+                <label for="p1-c1" class="variant-pill">Pearl White</label>
+                <input type="radio" name="p1-color" id="p1-c2" class="variant-radio">
+                <label for="p1-c2" class="variant-pill">Midnight Black</label>
+                <input type="radio" name="p1-color" id="p1-c3" class="variant-radio">
+                <label for="p1-c3" class="variant-pill">Slate Blue</label>
+              </div>
+            </div>
+
+            <div class="feature-perks">
+              <div class="perk-item">7 Days<br>Replacement</div>
+              <div class="perk-item">1 Year<br>Brand Warranty</div>
+              <div class="perk-item">Pay on<br>Delivery</div>
+            </div>
+
+            <hr class="detail-divider">
+            <h3 style="font-size:0.98rem; margin-bottom:8px;">About this item</h3>
+            <ul class="spec-list">
+              <li>Active Noise Cancellation up to 35dB for hostel study &amp; library focus.</li>
+              <li>40 hours of nonstop playback with USB-C fast charging (10 min = 5 hours).</li>
+              <li>Dual-device Bluetooth 5.3 pairing for seamless laptop + phone switching.</li>
+              <li>Memory-foam ear cushions with lightweight 235g foldable headband.</li>
+            </ul>
+          </div>
+
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>2,499</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery Tomorrow</div>
+            <div class="stock-status">In Stock</div>
+            <p class="delivery-note">Order within 4 hrs 20 mins for guaranteed campus delivery.</p>
+
+            <div class="qty-row">
+              <label for="p1-qty">Quantity:</label>
+              <select id="p1-qty" class="qty-select">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+              </select>
+            </div>
+
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+
+            <div class="seller-meta">
+              Ships from: <strong>BazaarKart Warehouse</strong><br>
+              Sold by: <strong>Appario India Retail</strong><br>
+              Secure UPI, Card &amp; Cash on Delivery
+            </div>
+          </aside>
+        </div>
+
+        <div class="reviews-section">
+          <h3>Top Customer Reviews from India</h3>
+          <div class="review-grid">
+            <div class="review-card">
+              <div class="review-author">Aarav Sharma <span class="verified-badge">Verified Purchase</span></div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p style="font-size:0.88rem; margin-top:6px;">Super comfortable for 3-hour coding lectures and blocks out hostel corridor noise easily. Great value under &#8377;2,500!</p>
+            </div>
+            <div class="review-card">
+              <div class="review-author">Priya Nair <span class="verified-badge">Verified Purchase</span></div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p style="font-size:0.88rem; margin-top:6px;">Battery genuinely lasts almost a whole week on a single charge. Mic clarity on Zoom calls is crisp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 2: Mechanical Keyboard -->
+    <section id="product-2" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Electronics</a> &rsaquo; <span>KeyForge K75 Mechanical Keyboard</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/18311171/pexels-photo-18311171.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="KeyForge K75 Mechanical Keyboard">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the KeyForge Store</a>
+            <h1>KeyForge K75 Hot-Swappable Mechanical Keyboard (Red Tactile Switches, PBT Keycaps)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">4.8 out of 5 &middot; 1,190 ratings</span></div>
+            <hr class="detail-divider">
+            <span class="deal-badge">Bestseller</span>
+            <div class="price-row">
+              <span class="price-off">-40%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>3,299</span>
+              <span class="price-mrp">M.R.P.: &#8377;5,499</span>
+            </div>
+            <div class="offer-box">
+              <strong>Bank Offer</strong>
+              Flat &#8377;300 off on HDFC &amp; ICICI Bank Credit Cards.
+            </div>
+            <div class="feature-perks">
+              <div class="perk-item">7 Days<br>Replacement</div>
+              <div class="perk-item">2 Years<br>Warranty</div>
+              <div class="perk-item">Detachable<br>USB-C Cable</div>
+            </div>
+            <hr class="detail-divider">
+            <h3 style="font-size:0.98rem; margin-bottom:8px;">About this item</h3>
+            <ul class="spec-list">
+              <li>Compact 75% layout leaves plenty of space on hostel study desks.</li>
+              <li>Double-shot PBT keycaps resist shine even after heavy coding sessions.</li>
+              <li>18 RGB backlight modes with Windows &amp; macOS keycap legends included.</li>
+              <li>Noise-dampening foam layer for pleasant thocky keystrokes.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>3,299</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery Tomorrow</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p2-qty">Quantity:</label>
+              <select id="p2-qty" class="qty-select"><option>1</option><option>2</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 3: Campus Laptop Backpack -->
+    <section id="product-3" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Bags &amp; Fashion</a> &rsaquo; <span>UrbanTrek 15.6" Laptop Backpack</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/26736144/pexels-photo-26736144.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="UrbanTrek Laptop Backpack">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the UrbanTrek Store</a>
+            <h1>UrbanTrek Water-Resistant 28L Campus &amp; Laptop Backpack (Fits 15.6" Laptop, USB Port)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">4.5 out of 5 &middot; 3,840 ratings</span></div>
+            <hr class="detail-divider">
+            <span class="deal-badge">Student Choice</span>
+            <div class="price-row">
+              <span class="price-off">-45%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>1,199</span>
+              <span class="price-mrp">M.R.P.: &#8377;2,199</span>
+            </div>
+            <div class="feature-perks">
+              <div class="perk-item">Water<br>Resistant</div>
+              <div class="perk-item">Padded<br>Laptop Sleeve</div>
+              <div class="perk-item">1 Year<br>Warranty</div>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Spacious 3-compartment design holds textbooks, charger pouch, and lunchbox.</li>
+              <li>Breathable padded mesh back and ergonomic shoulder straps for daily commute.</li>
+              <li>Built-in side bottle pocket and hidden anti-theft back pocket.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>1,199</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p3-qty">Quantity:</label>
+              <select id="p3-qty" class="qty-select"><option>1</option><option>2</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 4: Insulated Stainless Steel Bottle -->
+    <section id="product-4" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Study &amp; Desk</a> &rsaquo; <span>HydroPeak Vacuum Flask 750ml</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/4519473/pexels-photo-4519473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="HydroPeak Vacuum Flask">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the HydroPeak Store</a>
+            <h1>HydroPeak Double-Wall Insulated Stainless Steel Bottle (750ml, 24h Cold / 12h Hot)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">4.7 out of 5 &middot; 5,102 ratings</span></div>
+            <hr class="detail-divider">
+            <div class="price-row">
+              <span class="price-off">-40%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>599</span>
+              <span class="price-mrp">M.R.P.: &#8377;999</span>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Food-grade 304 stainless steel interior, 100% BPA-free and rust-proof.</li>
+              <li>Leak-proof silicone seal fits cleanly inside backpack side pockets.</li>
+              <li>Powder-coated matte finish for sweat-free grip during summer classes.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>599</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery on &#8377;499+</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p4-qty">Quantity:</label>
+              <select id="p4-qty" class="qty-select"><option>1</option><option>2</option><option>3</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 5: AMOLED Smart Fitness Watch -->
+    <section id="product-5" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Electronics</a> &rsaquo; <span>PulseFit AMOLED Smartwatch</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/12564670/pexels-photo-12564670.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="PulseFit AMOLED Smartwatch">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the PulseFit Store</a>
+            <h1>PulseFit Neo 1.78" AMOLED Smartwatch (Bluetooth Calling, SpO2, 100+ Sports Modes)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">4.4 out of 5 &middot; 3,210 ratings</span></div>
+            <hr class="detail-divider">
+            <span class="deal-badge">Top Deal</span>
+            <div class="price-row">
+              <span class="price-off">-53%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>2,799</span>
+              <span class="price-mrp">M.R.P.: &#8377;5,999</span>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Always-on crisp AMOLED display with 600 nits peak outdoor brightness.</li>
+              <li>7-day typical battery life with magnetic fast charger in the box.</li>
+              <li>IP68 water &amp; sweat resistance for gym, jogging, and monsoon travel.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>2,799</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery Tomorrow</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p5-qty">Quantity:</label>
+              <select id="p5-qty" class="qty-select"><option>1</option><option>2</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 6: Study Desk LED Lamp -->
+    <section id="product-6" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Study &amp; Desk</a> &rsaquo; <span>LumiDesk Eye-Care Study Lamp</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/31410610/pexels-photo-31410610.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="LumiDesk Study Lamp">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the LumiDesk Store</a>
+            <h1>LumiDesk Wooden &amp; Matte LED Study Lamp (3 Color Modes, Eye-Care Flicker-Free)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">4.6 out of 5 &middot; 980 ratings</span></div>
+            <hr class="detail-divider">
+            <div class="price-row">
+              <span class="price-off">-44%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>899</span>
+              <span class="price-mrp">M.R.P.: &#8377;1,599</span>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Flicker-free warm, neutral, and cool daylight modes reduce eye strain during late-night exam prep.</li>
+              <li>Adjustable arm directs focused light onto notebooks without waking roommates.</li>
+              <li>Minimalist wood-and-metal base fits compact hostel study tables.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>899</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery Tomorrow</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p6-qty">Quantity:</label>
+              <select id="p6-qty" class="qty-select"><option>1</option><option>2</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 7: Classic White Sneakers -->
+    <section id="product-7" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Fashion</a> &rsaquo; <span>StrideLite Classic White Sneakers</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/24702077/pexels-photo-24702077.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="StrideLite Classic White Sneakers">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the StrideLite Store</a>
+            <h1>StrideLite Court Classic Men's &amp; Women's Everyday White Sneakers (Memory Foam Insole)</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">4.4 out of 5 &middot; 2,054 ratings</span></div>
+            <hr class="detail-divider">
+            <div class="price-row">
+              <span class="price-off">-40%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>1,499</span>
+              <span class="price-mrp">M.R.P.: &#8377;2,499</span>
+            </div>
+            <div class="variant-group">
+              <span class="variant-label">Select UK/India Size:</span>
+              <div class="variant-options">
+                <input type="radio" name="p7-size" id="p7-s7" class="variant-radio"><label for="p7-s7" class="variant-pill">UK 7</label>
+                <input type="radio" name="p7-size" id="p7-s8" class="variant-radio" checked><label for="p7-s8" class="variant-pill">UK 8</label>
+                <input type="radio" name="p7-size" id="p7-s9" class="variant-radio"><label for="p7-s9" class="variant-pill">UK 9</label>
+                <input type="radio" name="p7-size" id="p7-s10" class="variant-radio"><label for="p7-s10" class="variant-pill">UK 10</label>
+              </div>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Easy-to-wipe synthetic leather upper stays crisp for college fests &amp; daily wear.</li>
+              <li>Cushioned EVA sole absorbs shock across long campus walks.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>1,499</div>
+            <div class="prime-tag"><span>BK Fast</span> Free 10-Day Size Exchange</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p7-qty">Quantity:</label>
+              <select id="p7-qty" class="qty-select"><option>1</option><option>2</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT 8: Engineering Notebook & Pen Set -->
+    <section id="product-8" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#home">Study &amp; Desk</a> &rsaquo; <span>PaperCraft Hardcover Notebook &amp; Pen Set</span>
+        </div>
+        <div class="product-detail-card">
+          <div class="gallery-main">
+            <img src="https://images.pexels.com/photos/7431636/pexels-photo-7431636.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="PaperCraft Notebook and Pen Set">
+          </div>
+          <div class="detail-info">
+            <a href="#home" class="detail-brand">Visit the PaperCraft Store</a>
+            <h1>PaperCraft A5 Hardcover Ruled Journal (240 Pages, 100 GSM) + Smooth Gel Pen Gift Set</h1>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">4.8 out of 5 &middot; 1,640 ratings</span></div>
+            <hr class="detail-divider">
+            <div class="price-row">
+              <span class="price-off">-44%</span>
+              <span class="price-main"><span class="rupee">&#8377;</span>449</span>
+              <span class="price-mrp">M.R.P.: &#8377;799</span>
+            </div>
+            <hr class="detail-divider">
+            <ul class="spec-list">
+              <li>Thick 100 GSM cream paper prevents ink bleed-through on both sides.</li>
+              <li>Lay-flat thread binding makes writing lecture notes effortless.</li>
+              <li>Includes elastic closure band, ribbon bookmark, and 0.5mm smooth roller pen.</li>
+            </ul>
+          </div>
+          <aside class="buy-box">
+            <div class="price-main"><span class="rupee">&#8377;</span>449</div>
+            <div class="prime-tag"><span>BK Fast</span> FREE Delivery on &#8377;499+</div>
+            <div class="stock-status">In Stock</div>
+            <div class="qty-row">
+              <label for="p8-qty">Quantity:</label>
+              <select id="p8-qty" class="qty-select"><option>1</option><option>2</option><option>4</option></select>
+            </div>
+            <a href="#cart" class="btn btn-yellow btn-block">Add to Cart</a>
+            <a href="#checkout" class="btn btn-orange btn-block">Buy Now</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SHOPPING CART PAGE (#cart)
+         ========================================================= -->
+    <section id="cart" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <span>Shopping Cart</span>
+        </div>
+
+        <div class="cart-layout">
+          <div class="cart-panel">
+            <div class="cart-header">
+              <h1>Shopping Cart</h1>
+              <span style="font-size:0.86rem; color:var(--text-muted);">Price</span>
+            </div>
+
+            <!-- Cart Item 1 -->
+            <div class="cart-item">
+              <img class="cart-item-img" src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="SonicWave Wireless Headphones">
+              <div>
+                <a href="#product-1" class="cart-item-title">SonicWave Pro ANC Wireless Over-Ear Headphones (Pearl White)</a>
+                <div class="cart-item-meta">
+                  <span style="color:var(--success-green); font-weight:700;">In Stock</span> &middot; Eligible for FREE Shipping
+                </div>
+                <div class="cart-item-controls">
+                  <label>Qty:
+                    <select class="qty-select">
+                      <option selected>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                    </select>
+                  </label>
+                  <span>|</span>
+                  <a href="#product-1">View Item</a>
+                  <span>|</span>
+                  <label style="cursor:pointer;"><input type="checkbox" checked> Select for Checkout</label>
+                </div>
+              </div>
+              <div class="cart-item-price">&#8377;2,499</div>
+            </div>
+
+            <!-- Cart Item 2 -->
+            <div class="cart-item">
+              <img class="cart-item-img" src="https://images.pexels.com/photos/18311171/pexels-photo-18311171.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="KeyForge Mechanical Keyboard">
+              <div>
+                <a href="#product-2" class="cart-item-title">KeyForge K75 Hot-Swappable Mechanical Keyboard (Red Switches)</a>
+                <div class="cart-item-meta">
+                  <span style="color:var(--success-green); font-weight:700;">In Stock</span> &middot; Eligible for FREE Shipping
+                </div>
+                <div class="cart-item-controls">
+                  <label>Qty:
+                    <select class="qty-select">
+                      <option selected>1</option>
+                      <option>2</option>
+                    </select>
+                  </label>
+                  <span>|</span>
+                  <a href="#product-2">View Item</a>
+                  <span>|</span>
+                  <label style="cursor:pointer;"><input type="checkbox" checked> Select for Checkout</label>
+                </div>
+              </div>
+              <div class="cart-item-price">&#8377;3,299</div>
+            </div>
+
+            <!-- Cart Item 3 -->
+            <div class="cart-item">
+              <img class="cart-item-img" src="https://images.pexels.com/photos/4519473/pexels-photo-4519473.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="HydroPeak Insulated Bottle">
+              <div>
+                <a href="#product-4" class="cart-item-title">HydroPeak Double-Wall Insulated Stainless Steel Bottle (750ml)</a>
+                <div class="cart-item-meta">
+                  <span style="color:var(--success-green); font-weight:700;">In Stock</span> &middot; Eligible for FREE Shipping
+                </div>
+                <div class="cart-item-controls">
+                  <label>Qty:
+                    <select class="qty-select">
+                      <option selected>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                    </select>
+                  </label>
+                  <span>|</span>
+                  <a href="#product-4">View Item</a>
+                  <span>|</span>
+                  <label style="cursor:pointer;"><input type="checkbox" checked> Select for Checkout</label>
+                </div>
+              </div>
+              <div class="cart-item-price">&#8377;599</div>
+            </div>
+
+            <div class="cart-subtotal-footer">
+              Subtotal (3 items): <strong>&#8377;6,397</strong>
+            </div>
+          </div>
+
+          <aside class="summary-panel">
+            <div class="free-shipping-box">
+              &#10004; Your order qualifies for FREE Campus Delivery!
+            </div>
+
+            <div class="summary-row">
+              <span>Items (3):</span>
+              <span>&#8377;6,397</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee:</span>
+              <span style="color:var(--success-green); font-weight:700;">FREE</span>
+            </div>
+            <div class="summary-row">
+              <span>Student Promo (BTECH10):</span>
+              <span style="color:var(--deal-red); font-weight:700;">-&#8377;400</span>
+            </div>
+
+            <div class="summary-total">
+              <span>Order Total:</span>
+              <span>&#8377;5,997</span>
+            </div>
+
+            <div class="promo-input-group">
+              <input type="text" value="BTECH10" aria-label="Promo code">
+              <a href="#cart" class="btn btn-outline">Apply</a>
+            </div>
+
+            <a href="#checkout" class="btn btn-yellow btn-block" style="margin-bottom:10px;">Proceed to Buy (3 items)</a>
+            <a href="#home" class="btn btn-outline btn-block">Continue Shopping</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHECKOUT PAGE (#checkout)
+         ========================================================= -->
+    <section id="checkout" class="page page-wrap">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> &rsaquo; <a href="#cart">Cart</a> &rsaquo; <span>Checkout</span>
+        </div>
+
+        <div class="checkout-grid">
+          <form action="#home" method="get">
+            <div class="checkout-card">
+              <h2>1. Delivery Address</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="chk-name">Full Name</label>
+                  <input id="chk-name" class="form-control" type="text" placeholder="e.g., Rohan Verma" required>
+                </div>
+                <div class="form-group">
+                  <label for="chk-phone">Mobile Number (+91)</label>
+                  <input id="chk-phone" class="form-control" type="tel" placeholder="10-digit mobile number" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="chk-addr">Hostel / Flat / Street Address</label>
+                <input id="chk-addr" class="form-control" type="text" placeholder="Block B, Room 204, Engineering Campus" required>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="chk-city">City &amp; State</label>
+                  <input id="chk-city" class="form-control" type="text" value="Bengaluru, Karnataka" required>
+                </div>
+                <div class="form-group">
+                  <label for="chk-pin">PIN Code</label>
+                  <input id="chk-pin" class="form-control" type="text" value="560001" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h2>2. Payment Method</h2>
+              <label class="pay-option">
+                <input type="radio" name="pay" checked>
+                <strong>UPI (GPay, PhonePe, Paytm)</strong> &mdash; Instant &amp; Zero Fee
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay">
+                <strong>Credit / Debit / RuPay Card</strong>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay">
+                <strong>Cash on Delivery (Pay on Delivery)</strong>
+              </label>
+              <button type="submit" class="btn btn-yellow btn-block" style="margin-top:14px;">Place Order &amp; Pay &#8377;5,997</button>
+            </div>
+          </form>
+
+          <aside class="summary-panel">
+            <h3 style="margin-bottom:12px;">Order Summary</h3>
+            <div class="summary-row"><span>Items (3):</span><span>&#8377;6,397</span></div>
+            <div class="summary-row"><span>Delivery:</span><span style="color:var(--success-green);">FREE</span></div>
+            <div class="summary-row"><span>Student Discount:</span><span style="color:var(--deal-red);">-&#8377;400</span></div>
+            <div class="summary-total"><span>Total Payable:</span><span style="color:var(--deal-red);">&#8377;5,997</span></div>
+            <p style="font-size:0.78rem; color:var(--text-muted);">
+              By placing your order, you agree to BazaarKart's privacy notice and 7-day easy return policy.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LOGIN & CREATE ACCOUNT PAGE (#login)
+         ========================================================= -->
+    <section id="login" class="page">
+      <div class="auth-wrapper">
+        <a href="#home" class="auth-logo">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#FF9900"/>
+            <path d="M9 11H12.2L14.5 22H25.5L27.5 14H14" stroke="#131921" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15.5" cy="26.5" r="2" fill="#131921"/>
+            <circle cx="24.5" cy="26.5" r="2" fill="#131921"/>
+          </svg>
+          Bazaar<span>Kart</span>.in
+        </a>
+
+        <div class="auth-card">
+          <!-- Pure CSS Tab Toggle between Sign In and Create Account -->
+          <input type="radio" name="auth-tab" id="tab-signin" class="auth-radio" checked>
+          <input type="radio" name="auth-tab" id="tab-signup" class="auth-radio">
+
+          <div class="auth-tabs">
+            <label for="tab-signin" class="auth-tab-btn">Sign In</label>
+            <label for="tab-signup" class="auth-tab-btn">Create Account</label>
+          </div>
+
+          <!-- Sign In Form -->
+          <form class="auth-form-panel panel-signin" action="#home" method="get">
+            <h1>Sign in</h1>
+            <div class="form-group">
+              <label for="login-email">Email or mobile phone number</label>
+              <input id="login-email" class="form-control" type="email" placeholder="student@college.edu.in" required>
+            </div>
+            <div class="form-group">
+              <label for="login-pass">Password</label>
+              <input id="login-pass" class="form-control" type="password" minlength="6" placeholder="At least 6 characters" required>
+            </div>
+            <div class="form-group" style="display:flex; justify-content:space-between; font-size:0.82rem;">
+              <label style="font-weight:400; display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" checked> Keep me signed in
+              </label>
+              <a href="#login">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-yellow btn-block">Sign In to BazaarKart</button>
+            <p class="auth-hint">
+              By continuing, you agree to BazaarKart's Conditions of Use and Privacy Notice.
+            </p>
+          </form>
+
+          <!-- Create Account Form -->
+          <form class="auth-form-panel panel-signup" action="#home" method="get">
+            <h1>Create account</h1>
+            <div class="form-group">
+              <label for="reg-name">Your name</label>
+              <input id="reg-name" class="form-control" type="text" placeholder="First and last name" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Mobile number (+91)</label>
+              <input id="reg-phone" class="form-control" type="tel" placeholder="10-digit mobile number" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" class="form-control" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-pass">Password (min 6 characters)</label>
+              <input id="reg-pass" class="form-control" type="password" minlength="6" placeholder="Create password" required>
+            </div>
+            <button type="submit" class="btn btn-yellow btn-block">Create Your BazaarKart Account</button>
+            <p class="auth-hint">
+              Students get instant access to BTECH10 discount codes &amp; free hostel delivery.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOME PAGE (#home - Default Active View)
+         ========================================================= -->
+    <section id="home" class="page">
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="hero-pill">B.Tech Campus Sale &middot; Live Now</span>
+            <h1>Upgrade Your Study &amp; Tech Setup for Less</h1>
+            <p>
+              Save up to 55% on wireless headphones, mechanical keyboards, backpacks, and desk lamps. Fast free delivery across India in Rupees (&#8377;).
+            </p>
+            <div class="hero-cta-group">
+              <a href="#catalog" class="btn btn-yellow">Shop Today's Deals</a>
+              <a href="#product-1" class="btn btn-orange">Featured Deal: &#8377;2,499</a>
+            </div>
+          </div>
+          <div class="hero-image-card">
+            <img src="https://images.pexels.com/photos/11911061/pexels-photo-11911061.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Minimalist desk setup with laptop, smartphone, and headphones">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Card Quick Category Highlights -->
+      <div class="container highlight-strip">
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <h3>Top Audio &amp; Coding Gear</h3>
+            <img src="https://images.pexels.com/photos/3143791/pexels-photo-3143791.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="Keyboard and workspace gear">
+            <a href="#product-2">Shop keyboards from &#8377;3,299 &rsaquo;</a>
+          </div>
+          <div class="highlight-card">
+            <h3>Hostel &amp; Study Essentials</h3>
+            <img src="https://images.pexels.com/photos/35329516/pexels-photo-35329516.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="Study desk lamp and book">
+            <a href="#product-6">Explore lamps under &#8377;999 &rsaquo;</a>
+          </div>
+          <div class="highlight-card">
+            <h3>Smartwatches Under &#8377;2,999</h3>
+            <img src="https://images.pexels.com/photos/31541678/pexels-photo-31541678.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="AMOLED Smartwatch">
+            <a href="#product-5">See fitness watches &rsaquo;</a>
+          </div>
+          <div class="highlight-card">
+            <h3>Campus Footwear &amp; Bags</h3>
+            <img src="https://images.pexels.com/photos/27204251/pexels-photo-27204251.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280" alt="White sneakers">
+            <a href="#product-7">Shop sneakers at &#8377;1,499 &rsaquo;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Catalog with Pure CSS Category Filter Tabs -->
+      <div id="catalog" class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products &amp; Best Sellers</h2>
+          <span style="font-size:0.86rem; color:var(--text-muted);">Showing 8 curated items &middot; Prices in INR (&#8377;)</span>
+        </div>
+
+        <!-- Hidden Radio Buttons for Pure CSS Filtering -->
+        <input type="radio" name="cat" id="cat-all" class="cat-radio" checked>
+        <input type="radio" name="cat" id="cat-elec" class="cat-radio">
+        <input type="radio" name="cat" id="cat-study" class="cat-radio">
+        <input type="radio" name="cat" id="cat-fashion" class="cat-radio">
+
+        <div class="cat-tabs">
+          <label for="cat-all" class="cat-tab-label">All Products (8)</label>
+          <label for="cat-elec" class="cat-tab-label">Electronics (3)</label>
+          <label for="cat-study" class="cat-tab-label">Study &amp; Desk (3)</label>
+          <label for="cat-fashion" class="cat-tab-label">Bags &amp; Fashion (2)</label>
+        </div>
+
+        <div class="product-grid">
+
+          <!-- Product 1 -->
+          <article class="product-card" data-cat="elec">
+            <a href="#product-1" class="product-thumb">
+              <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="SonicWave ANC Wireless Headphones">
+            </a>
+            <span class="product-cat">Electronics</span>
+            <a href="#product-1" class="product-title">SonicWave Pro ANC Wireless Headphones (40H Battery)</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">(2,418)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>2,499</span>
+              <span class="price-mrp">&#8377;4,999</span>
+              <span class="price-off">50% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free Delivery</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-1" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-cat="elec">
+            <a href="#product-2" class="product-thumb">
+              <img src="https://images.pexels.com/photos/18311171/pexels-photo-18311171.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="KeyForge K75 Mechanical Keyboard">
+            </a>
+            <span class="product-cat">Electronics</span>
+            <a href="#product-2" class="product-title">KeyForge K75 Hot-Swappable Mechanical Keyboard</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(1,190)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>3,299</span>
+              <span class="price-mrp">&#8377;5,499</span>
+              <span class="price-off">40% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free Delivery</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-2" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-cat="fashion">
+            <a href="#product-3" class="product-thumb">
+              <img src="https://images.pexels.com/photos/26736144/pexels-photo-26736144.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="UrbanTrek Laptop Backpack">
+            </a>
+            <span class="product-cat">Bags &amp; Fashion</span>
+            <a href="#product-3" class="product-title">UrbanTrek 28L Water-Resistant Laptop Backpack</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">(3,840)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>1,199</span>
+              <span class="price-mrp">&#8377;2,199</span>
+              <span class="price-off">45% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free Delivery</div>
+            <div class="product-delivery">Get it in <strong>2 Days</strong></div>
+            <div class="product-actions">
+              <a href="#product-3" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-cat="study">
+            <a href="#product-4" class="product-thumb">
+              <img src="https://images.pexels.com/photos/4519473/pexels-photo-4519473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="HydroPeak Stainless Steel Bottle">
+            </a>
+            <span class="product-cat">Study &amp; Desk</span>
+            <a href="#product-4" class="product-title">HydroPeak Insulated Steel Bottle (750ml, Matte)</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(5,102)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>599</span>
+              <span class="price-mrp">&#8377;999</span>
+              <span class="price-off">40% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free on &#8377;499+</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-4" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product-card" data-cat="elec">
+            <a href="#product-5" class="product-thumb">
+              <img src="https://images.pexels.com/photos/12564670/pexels-photo-12564670.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="PulseFit AMOLED Smartwatch">
+            </a>
+            <span class="product-cat">Electronics</span>
+            <a href="#product-5" class="product-title">PulseFit Neo 1.78" AMOLED Calling Smartwatch</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">(3,210)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>2,799</span>
+              <span class="price-mrp">&#8377;5,999</span>
+              <span class="price-off">53% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free Delivery</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-5" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product-card" data-cat="study">
+            <a href="#product-6" class="product-thumb">
+              <img src="https://images.pexels.com/photos/31410610/pexels-photo-31410610.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="LumiDesk Study Lamp">
+            </a>
+            <span class="product-cat">Study &amp; Desk</span>
+            <a href="#product-6" class="product-title">LumiDesk Wooden LED Study Lamp (Eye-Care)</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(980)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>899</span>
+              <span class="price-mrp">&#8377;1,599</span>
+              <span class="price-off">44% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free Delivery</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-6" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 7 -->
+          <article class="product-card" data-cat="fashion">
+            <a href="#product-7" class="product-thumb">
+              <img src="https://images.pexels.com/photos/24702077/pexels-photo-24702077.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="StrideLite Classic White Sneakers">
+            </a>
+            <span class="product-cat">Bags &amp; Fashion</span>
+            <a href="#product-7" class="product-title">StrideLite Court Classic White Sneakers (Memory Foam)</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="rating-count">(2,054)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>1,499</span>
+              <span class="price-mrp">&#8377;2,499</span>
+              <span class="price-off">40% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> 10-Day Exchange</div>
+            <div class="product-delivery">Get it in <strong>2 Days</strong></div>
+            <div class="product-actions">
+              <a href="#product-7" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+          <!-- Product 8 -->
+          <article class="product-card" data-cat="study">
+            <a href="#product-8" class="product-thumb">
+              <img src="https://images.pexels.com/photos/7431636/pexels-photo-7431636.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="PaperCraft Notebook and Pen Set">
+            </a>
+            <span class="product-cat">Study &amp; Desk</span>
+            <a href="#product-8" class="product-title">PaperCraft A5 Hardcover Notebook &amp; Gel Pen Set</a>
+            <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-count">(1,640)</span></div>
+            <div class="price-row">
+              <span class="price-main"><span class="rupee">&#8377;</span>449</span>
+              <span class="price-mrp">&#8377;799</span>
+              <span class="price-off">44% off</span>
+            </div>
+            <div class="prime-tag"><span>BK Fast</span> Free on &#8377;499+</div>
+            <div class="product-delivery">Get it by <strong>Tomorrow</strong></div>
+            <div class="product-actions">
+              <a href="#product-8" class="btn btn-outline">Details</a>
+              <a href="#cart" class="btn btn-yellow">Add to Cart</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+          <div>
+            <h3>Student Special: Extra &#8377;400 Off Your Cart with Code BTECH10</h3>
+            <p>Valid on UPI, RuPay Debit Cards &amp; NetBanking across orders above &#8377;1,999.</p>
+          </div>
+          <a href="#cart" class="btn btn-orange">Go to Cart &amp; Apply</a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       GLOBAL FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <a href="#home" class="back-to-home">Back to Home &amp; Top</a>
+
+    <div class="footer-cols">
+      <div>
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#home">About BazaarKart.in</a></li>
+          <li><a href="#home">Campus Ambassador Program</a></li>
+          <li><a href="#home">BazaarKart Science &amp; Tech</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Shop by Category</h4>
+        <ul>
+          <li><a href="#product-1">Audio &amp; Headphones</a></li>
+          <li><a href="#product-2">Keyboards &amp; Gadgets</a></li>
+          <li><a href="#product-6">Hostel &amp; Study Lamps</a></li>
+          <li><a href="#product-3">Backpacks &amp; Sneakers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your Account</h4>
+        <ul>
+          <li><a href="#login">Sign In / Register</a></li>
+          <li><a href="#cart">View Shopping Cart</a></li>
+          <li><a href="#checkout">Track &amp; Checkout Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Payments &amp; Support</h4>
+        <ul>
+          <li><a href="#checkout">UPI, RuPay &amp; Cards</a></li>
+          <li><a href="#checkout">7-Day Easy Replacement</a></li>
+          <li><a href="#login">24x7 Student Helpdesk</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <strong>BazaarKart.in</strong> &mdash; Built with Pure HTML5 &amp; CSS3 (No JavaScript) &middot; Prices shown in Indian Rupees (&#8377;) &middot; &copy; 2026 BazaarKart Coursework Project
+    </div>
+  </footer>
+
+</body>
+</html>
